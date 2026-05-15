@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+# Chrome / Chromium spawns this wrapper as the native messaging host.
+# It just execs the `horizonpass` TUI binary with the `nm-host` subcommand.
+#
+# Adjust HORIZONPASS_BIN if the TUI binary is installed elsewhere.
+
+HORIZONPASS_BIN="${HORIZONPASS_BIN:-$HOME/.local/bin/horizonpass}"
+
+if [ ! -x "$HORIZONPASS_BIN" ]; then
+  # Fall back to PATH lookup so a system-wide install works too.
+  HORIZONPASS_BIN="$(command -v horizonpass || true)"
+fi
+
+if [ ! -x "$HORIZONPASS_BIN" ]; then
+  printf '\0\0\0\0' >&2
+  echo "horizonpass binary not found" >&2
+  exit 1
+fi
+
+exec "$HORIZONPASS_BIN" nm-host

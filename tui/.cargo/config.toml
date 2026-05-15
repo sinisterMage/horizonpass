@@ -1,0 +1,7 @@
+# Local cargo config — placeholders only. On Nix systems where `cc` is not
+# on PATH globally, point CARGO to a gcc wrapper explicitly. The committed
+# value below assumes a standard Debian/Ubuntu install (`apt install
+# build-essential`). Override locally via ~/.cargo/config.toml or by
+# exporting CC / RUSTC_LINKER, both of which Cargo honors.
+[target.x86_64-unknown-linux-gnu]
+linker = "cc"

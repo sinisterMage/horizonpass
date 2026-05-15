@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HorizonPass</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: "JetBrains Mono", "Fira Mono", monospace;
+        background: #0e1a14;
+        color: #cfd;
+        min-width: 320px;
+      }
+      .wrap { padding: 12px; }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+        color: #3fa;
+        letter-spacing: 0.04em;
+      }
+      label { display: block; font-size: 11px; color: #7c8; margin-bottom: 4px; }
+      input[type="password"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        background: #08110d;
+        color: #cfd;
+        border: 1px solid #2b7;
+        border-radius: 3px;
+        font: inherit;
+      }
+      button {
+        margin-top: 8px;
+        width: 100%;
+        padding: 6px 8px;
+        background: #1a3a2b;
+        color: #cfd;
+        border: 1px solid #2b7;
+        border-radius: 3px;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover { background: #245843; }
+      .status {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #a8b;
+        min-height: 1em;
+      }
+      .row { display: flex; gap: 6px; }
+      .row button { flex: 1; }
+      .err { color: #f87 !important; }
+      .ok  { color: #3fa !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>HorizonPass</h1>
+      <div id="locked-ui">
+        <label for="pw">Master password</label>
+        <input id="pw" type="password" autocomplete="off" autofocus />
+        <button id="unlock-btn">Unlock</button>
+      </div>
+      <div id="unlocked-ui" style="display:none">
+        <div class="status ok">Unlocked. Use the HP badge on any login form.</div>
+        <div class="row">
+          <button id="lock-btn">Lock</button>
+        </div>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

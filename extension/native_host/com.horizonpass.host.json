@@ -1,0 +1,9 @@
+{
+  "name": "com.horizonpass.host",
+  "description": "HorizonPass Native Messaging host — bridges Chrome to the local vault.",
+  "path": "PLACEHOLDER_REPLACE_WITH_ABSOLUTE_PATH_TO/horizonpass-nm-host",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://PLACEHOLDER_EXTENSION_ID/"
+  ]
+}

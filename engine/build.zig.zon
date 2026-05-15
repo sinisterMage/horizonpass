@@ -1,0 +1,13 @@
+.{
+    .name = .horizonpass_engine,
+    .fingerprint = 0x39d5a6314b71fafa,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.15.2",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "include",
+    },
+    .dependencies = .{},
+}
